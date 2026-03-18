@@ -1,0 +1,19 @@
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "user-select",
+          "backdrop-filter",
+          "mask-image",
+          "-webkit-backdrop-filter"
+        ]
+      }
+    ],
+    "disown-opener": "off"
+  }
+}

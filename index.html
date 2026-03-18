@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divyanshu Mishra | Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ PROGRESS BAR ░░ -->
+  <div id="progress-bar"></div>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav id="navbar">
+    <div class="nav-logo">&lt; DM /&gt;<span class="logo-dot">.</span></div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero"       class="nav-a">Home</a></li>
+      <li><a href="#education"  class="nav-a">Education</a></li>
+      <li><a href="#experience" class="nav-a">Experience</a></li>
+      <li><a href="#projects"   class="nav-a">Projects</a></li>
+      <li><a href="#techstack"  class="nav-a">Skills</a></li>
+      <li><a href="#contact"    class="nav-a">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#hero"       onclick="closeMobile()">Home</a>
+    <a href="#education"  onclick="closeMobile()">Education</a>
+    <a href="#experience" onclick="closeMobile()">Experience</a>
+    <a href="#projects"   onclick="closeMobile()">Projects</a>
+    <a href="#techstack"  onclick="closeMobile()">Skills</a>
+    <a href="#contact"    onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ░░ HERO ░░ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="corner-deco tl"></div>
+    <div class="corner-deco br"></div>
+
+    <div class="hero-content">
+      <!-- Left -->
+      <div class="hero-left">
+        <div class="hero-greeting reveal">
+          <span class="mono-tag">// Hello World, I'm</span>
+        </div>
+        <h1 class="hero-name reveal" style="--d:.1s">
+          Divyanshu<br>
+          <span class="name-outline">Mishra</span>
+        </h1>
+        <p class="hero-typed-wrapper reveal" style="--d:.2s">
+          I craft &nbsp;<span id="typed-text"></span>
+        </p>
+        <div class="hero-btns reveal" style="--d:.3s">
+          <a href="Resume_Divyanshu.pdf" download class="btn-primary">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+          <a href="#contact" class="btn-outline">
+            <i class="fas fa-paper-plane"></i> Hire Me
+          </a>
+        </div>
+
+        <!-- Social quick links -->
+        <div class="hero-socials reveal" style="--d:.4s">
+          <a href="https://github.com/Divyanshu2714" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/divyanshu-mishra-2785b1214/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <!-- <a href="https://instagram.com/" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a> -->
+          <a href="https://www.youtube.com/@divyanshumishra3318" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Right / Photo -->
+      <div class="hero-right reveal-right">
+        <div class="hero-img-frame">
+          <div class="dot-grid" id="dot-grid"></div>
+          <img src="ProFile.png" alt="Divyanshu Mishra" class="hero-img" />
+          <!-- <div class="hero-badge">
+            <span class="badge-num">2+</span>
+            Years Exp
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ░░ STATS STRIP ░░ -->
+  <div class="stats-strip">
+    <div class="stat-item reveal"><span class="stat-num">7+</span><span class="stat-label">Projects</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal" style="--d:.1s"><span class="stat-num">3</span><span class="stat-label">Certifications</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal" style="--d:.2s"><span class="stat-num">3</span><span class="stat-label">Internships</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal" style="--d:.3s"><span class="stat-num">15+</span><span class="stat-label">Technologies</span></div>
+  </div>
+
+  <!-- ░░ EDUCATION ░░ -->
+  <section id="education" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Education</span>
+      <h2 class="section-title reveal">Academic <span class="ac">Journey</span></h2>
+    </div>
+
+    <div class="edu-timeline">
+
+      <div class="edu-item reveal">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="edu-body">
+            <div class="edu-degree">Master of Computer Applications (MCA)</div>
+            <div class="edu-school">Galgotias University</div>
+            <div class="edu-meta">
+              <span class="edu-year"><i class="fas fa-calendar-alt"></i> 2024 – 2026</span>
+              <span class="edu-cgpa">CGPA: 7.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-item reveal" style="--d:.1s">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-body">
+            <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+            <div class="edu-school">Amity University</div>
+            <div class="edu-meta">
+              <span class="edu-year"><i class="fas fa-calendar-alt"></i> 2021 – 2024</span>
+              <span class="edu-cgpa">CGPA: 7.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-item reveal" style="--d:.2s">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div class="edu-body">
+            <div class="edu-degree">Higher Secondary (12th)</div>
+            <div class="edu-school">Modern School</div>
+            <div class="edu-meta">
+              <span class="edu-year"><i class="fas fa-calendar-alt"></i> 2020 – 2021</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-item reveal" style="--d:.3s">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="fas fa-book"></i></div>
+          <div class="edu-body">
+            <div class="edu-degree">Secondary (10th)</div>
+            <div class="edu-school">Modern School</div>
+            <div class="edu-meta">
+              <span class="edu-year"><i class="fas fa-calendar-alt"></i> 2018 – 2019</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Certifications -->
+    <div class="cert-section">
+      <span class="section-tag" style="margin-bottom:1rem;display:inline-block">Certifications</span>
+      <div class="cert-strip">
+        <div class="cert-badge reveal"><i class="fas fa-award"></i><div><strong>Python 3.11</strong><span>IIT Bombay</span></div></div>
+        <div class="cert-badge reveal" style="--d:.1s"><i class="fas fa-award"></i><div><strong>Programming in Java</strong><span>IIT Kharagpur</span></div></div>
+        <div class="cert-badge reveal" style="--d:.2s"><i class="fas fa-award"></i><div><strong>Java Full Stack</strong><span>Wipro</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ EXPERIENCE ░░ -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-tag">Experience</span>
+      <h2 class="section-title reveal">Work <span class="ac">History</span></h2>
+    </div>
+
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-top-bar"></div>
+        <!-- <div class="exp-number">01</div> -->
+        <div class="exp-role">Web Developer</div>
+        <div class="exp-company"><i class="fas fa-building"></i> Shweta Software</div>
+        <div class="exp-period"><i class="fas fa-clock"></i> Full-time</div>
+        <p class="exp-desc">Developed and maintained full-stack web applications. Built responsive front-end interfaces and contributed to backend solutions delivering scalable, efficient web products.</p>
+        <div class="exp-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Backend</span></div>
+      </div>
+
+      <div class="exp-card reveal" style="--d:.1s">
+        <div class="exp-top-bar"></div>
+        <!-- <div class="exp-number">02</div> -->
+        <div class="exp-role">Java Developer Intern</div>
+        <div class="exp-company"><i class="fas fa-robot"></i> Dabotics India Pvt. Ltd.</div>
+        <div class="exp-period"><i class="fas fa-clock"></i> Sep 2025 – Oct 2025</div>
+        <p class="exp-desc">Gained hands-on Core Java development experience on real-world projects in an agile virtual environment. Improved debugging, problem-solving, and collaboration skills.</p>
+        <div class="exp-tags"><span>Java</span><span>Agile</span><span>OOP</span></div>
+      </div>
+
+      <div class="exp-card reveal" style="--d:.2s">
+        <div class="exp-top-bar"></div>
+        <!-- <div class="exp-number">03</div> -->
+        <div class="exp-role">Java Developer Intern</div>
+        <div class="exp-company"><i class="fas fa-code"></i> Benipik</div>
+        <div class="exp-period"><i class="fas fa-clock"></i> Mar 2024 – Aug 2024</div>
+        <p class="exp-desc">Worked on developing and optimizing backend components for web applications. Implemented Java-based features, debugged production issues, and improved application performance.</p>
+        <div class="exp-tags"><span>Java</span><span>Spring</span><span>MySQL</span><span>Backend</span></div>
+      </div>
+
+      <div class="exp-card exp-open reveal" style="--d:.3s">
+        <div class="exp-top-bar"></div>
+        <div class="exp-number" style="opacity:.2">?</div>
+        <div class="open-emoji">🚀</div>
+        <div class="exp-role">Open to Opportunities</div>
+        <p class="exp-desc">Currently seeking exciting full-time roles in Java / Full-Stack / AI / ML development. Let's build something great together!</p>
+        <a href="#contact" class="btn-primary" style="margin-top:auto;font-size:.82rem;padding:10px 20px;justify-content:center">Get In Touch</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ░░ PROJECTS (RTL Scroll) ░░ -->
+  <section id="projects" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Projects</span>
+      <h2 class="section-title reveal">What I've <span class="ac">Built</span></h2>
+      <p class="section-sub reveal">Scroll horizontally to explore all projects →</p>
+    </div>
+
+    <div class="projects-track-wrapper">
+      <div class="projects-track" id="projects-track">
+
+        <div class="project-card reveal">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">01</div> -->
+            <div class="project-icon"><i class="fas fa-comments"></i></div>
+            <h3 class="project-name">Java Chatting App</h3>
+            <p class="project-desc">Real-time peer-to-peer chat application with socket programming, supporting multi-user conversations and message history persistence.</p>
+            <div class="project-tags"><span>Java</span><span>Sockets</span><span>OOP</span><span>Multithreading</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.05s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">02</div> -->
+            <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
+            <h3 class="project-name">CareCloud</h3>
+            <p class="project-desc">Comprehensive healthcare web platform with patient management, appointment booking, and doctor dashboards for streamlined care delivery.</p>
+            <div class="project-tags"><span>HTML/CSS</span><span>JavaScript</span><span>MySQL</span><span>Bootstrap</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.1s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">03</div> -->
+            <div class="project-icon"><i class="fas fa-key"></i></div>
+            <h3 class="project-name">Password Generator</h3>
+            <p class="project-desc">Secure password generator in Python with customizable length, character sets, and entropy scoring to create unbreakable passwords.</p>
+            <div class="project-tags"><span>Python</span><span>Security</span><span>CLI</span><span>Tkinter</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.15s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">04</div> -->
+            <div class="project-icon"><i class="fas fa-gamepad"></i></div>
+            <h3 class="project-name">Snake Game</h3>
+            <p class="project-desc">Classic Snake game implemented in Java using Swing/AWT with smooth animations, score tracking, and progressively increasing difficulty levels.</p>
+            <div class="project-tags"><span>Java</span><span>Swing</span><span>AWT</span><span>GUI</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.2s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">05</div> -->
+            <div class="project-icon"><i class="fas fa-filter"></i></div>
+            <h3 class="project-name">SMS Spam Detection</h3>
+            <p class="project-desc">ML model classifying SMS messages as spam or ham using NLP techniques, TF-IDF vectorization and Naive Bayes classifier with high accuracy.</p>
+            <div class="project-tags"><span>Python</span><span>ML</span><span>NLP</span><span>Scikit-learn</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.25s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">06</div> -->
+            <div class="project-icon"><i class="fab fa-twitter"></i></div>
+            <h3 class="project-name">Twitter Sentiment Analysis</h3>
+            <p class="project-desc">Analyzes Twitter data to determine public sentiment on trending topics using ML models with visual charts and real-time insights dashboard.</p>
+            <div class="project-tags"><span>Python</span><span>ML</span><span>Pandas</span><span>Matplotlib</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" style="--d:.3s">
+          <div class="project-card-inner">
+            <!-- <div class="project-num">07</div> -->
+            <div class="project-icon"><i class="fas fa-link"></i></div>
+            <h3 class="project-name">URL Shortener</h3>
+            <p class="project-desc">URL shortening service built in Java that generates unique short codes for long URLs with redirect functionality and click-count analytics.</p>
+            <div class="project-tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>REST API</span></div>
+            <div class="project-btns">
+              <a href="#" class="btn-view"><i class="fas fa-eye"></i> View Project</a>
+              <a href="#" class="btn-code"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- Scroll nav arrows -->
+      <button class="scroll-arrow left" id="arrow-left" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+      <button class="scroll-arrow right" id="arrow-right" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Drag hint -->
+    <p class="drag-hint"><i class="fas fa-arrows-left-right"></i> Drag or use arrows to explore</p>
+  </section>
+
+  <!-- ░░ TECH STACK — WORD CLOUD ░░ -->
+  <section id="techstack">
+    <div class="section-header">
+      <span class="section-tag">Tech Stack</span>
+      <h2 class="section-title reveal" style="text-align:center">Technologies I <span class="ac">Know</span></h2>
+    </div>
+    <div class="wordcloud-container">
+      <div class="wordcloud" id="wordcloud"></div>
+    </div>
+  </section>
+
+  <!-- ░░ CONTACT ░░ -->
+  <section id="contact" class="section-alt">
+    <div class="section-header">
+      <span class="section-tag">Contact</span>
+      <h2 class="section-title reveal">Let's <span class="ac">Connect</span></h2>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info reveal-left">
+        <p class="contact-intro">Have a project in mind or just want to say hi? Drop a message and I'll get back to you!</p>
+
+        <a href="tel:+919054725542" class="contact-link">
+          <div class="ci"><i class="fas fa-phone"></i></div>
+          <div class="cl-text"><span>+91 90547 25542</span><small>Phone</small></div>
+        </a>
+        <a href="mailto:mishradivyanshu0005@gmail.com" class="contact-link">
+          <div class="ci"><i class="fas fa-envelope"></i></div>
+          <div class="cl-text"><span>mishradivyanshu0005@gmail.com</span><small>Email</small></div>
+        </a>
+        <a href="https://github.com/" target="_blank" class="contact-link">
+          <div class="ci"><i class="fab fa-github"></i></div>
+          <div class="cl-text"><span>github.com/divyanshu</span><small>GitHub</small></div>
+        </a>
+        <a href="https://linkedin.com/" target="_blank" class="contact-link">
+          <div class="ci li"><i class="fab fa-linkedin-in"></i></div>
+          <div class="cl-text"><span>linkedin.com/in/divyanshu</span><small>LinkedIn</small></div>
+        </a>
+        <!-- <a href="https://instagram.com/" target="_blank" class="contact-link">
+          <div class="ci ig"><i class="fab fa-instagram"></i></div>
+          <div class="cl-text"><span>@divyanshu_mishra</span><small>Instagram</small></div>
+        </a> -->
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrapper reveal-right">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" placeholder="Full Name" required autocomplete="off" />
+            <span class="form-focus-line"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-email">Email Address</label>
+            <input type="email" id="f-email" placeholder="abc@xyz.com" required autocomplete="off" />
+            <span class="form-focus-line"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" placeholder="Tell me about your project or say hi..." required></textarea>
+            <span class="form-focus-line"></span>
+          </div>
+          <button type="submit" class="btn-send" id="send-btn">
+            <i class="fas fa-paper-plane"></i>
+            <span class="btn-send-text">Send Message</span>
+            <div class="send-loader" id="send-loader"></div>
+          </button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-logo">&lt; DM /&gt;<span class="logo-dot">.</span></div>
+      <p class="footer-copy">Developed <span class="heart"></span> by <strong>Divyanshu Mishra</strong> &copy; 2024</p>
+    </div>
+
+    <div class="footer-right">
+      <div class="connect-btn-wrapper">
+        <button class="connect-btn">
+          <i class="fas fa-share-alt"></i> Connect Me
+        </button>
+        <div class="connect-flyout">
+          <!-- <a href="https://instagram.com/" target="_blank" class="flyout-link fl-ig" title="Instagram"><i class="fab fa-instagram"></i></a> -->
+          <a href="https://github.com/Divyanshu2714"    target="_blank" class="flyout-link fl-gh" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://facebook.com/" target="_blank" class="flyout-link fl-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/in/divyanshu-mishra-2785b1214/" target="_blank" class="flyout-link fl-li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ░░ SCROLL TO TOP ░░ -->
+  <button id="scroll-top" title="Back to top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
