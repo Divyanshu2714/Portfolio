@@ -1,24 +1,27 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const formSubmitEmail = "mishradivyanshu0005@gmail.com";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBXwte-HLRoZmX_e5bXMOyovaWIQrZmPtw",
-  authDomain: "portfolio-83584.firebaseapp.com",
-  projectId: "portfolio-83584",
-  storageBucket: "portfolio-83584.firebasestorage.app",
-  messagingSenderId: "981623426001",
-  appId: "1:981623426001:web:a00d4bbe88532d3c3a2ef0",
-  measurementId: "G-EW6SCFW3Y0"
-};
+async function sendContactEmail({ name, email, message }) {
+  const response = await fetch(`https://formsubmit.co/ajax/${formSubmitEmail}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      message,
+      _subject: `Portfolio Contact from ${name}`,
+      _template: "table",
+      _captcha: "false",
+    }),
+  });
 
-let db;
-try {
-  const app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
-  console.log("✅ Firebase connected");
-} catch (err) {
-  console.warn("⚠️ Firebase init failed — messages will fallback to mailto.", err);
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
+
+  return response.json();
 }
 
 //  PROGRESS BAR
@@ -119,105 +122,255 @@ if (dotGrid) {
   }
 }
 
-//  WORD CLOUD  (matching image style + float anim)
-const techData = [
-  { name: "Java",           size: 4.8,  color: "var(--wc2)", rot: -3  },
-  { name: "Python",         size: 3.4,  color: "var(--wc1)", rot:  4  },
-  { name: "Spring Boot",    size: 3.0,  color: "var(--wc3)", rot: -5  },
-  { name: "HTML",           size: 2.4,  color: "var(--wc4)", rot:  2  },
-  { name: "CSS",            size: 2.2,  color: "var(--wc5)", rot: -8  },
-  { name: "JavaScript",     size: 2.8,  color: "var(--wc6)", rot:  6  },
-  { name: "React",          size: 2.6,  color: "var(--wc7)", rot: -4  },
-  { name: "MySQL",          size: 2.5,  color: "var(--wc8)", rot:  3  },
-  { name: "Spring",         size: 2.0,  color: "var(--wc9)", rot: -6  },
-  { name: "Git",            size: 1.8,  color: "var(--wc4)", rot:  5  },
-  { name: "GitHub",         size: 2.1,  color: "var(--wc2)", rot: -2  },
-  { name: "VS Code",        size: 1.7,  color: "var(--wc7)", rot:  7  },
-  { name: "JSP",            size: 1.9,  color: "var(--wc3)", rot: -5  },
-  { name: "Servlet",        size: 1.8,  color: "var(--wc5)", rot:  4  },
-  { name: "ML",             size: 2.4,  color: "var(--wc1)", rot: -3  },
-  { name: "OOP",            size: 1.9,  color: "var(--wc6)", rot:  6  },
-  { name: "DSA",            size: 2.2,  color: "var(--wc8)", rot: -7  },
-  { name: "REST API",       size: 2.0,  color: "var(--wc2)", rot:  3  },
-  { name: "IntelliJ",       size: 1.5,  color: "var(--wc9)", rot: -4  },
-  { name: "Eclipse",        size: 1.5,  color: "var(--wc4)", rot:  5  },
+//  INTERACTIVE TECHNOLOGY ICON CLOUD
+const technologyIcons = [
+  // { name: "TypeScript", slug: "typescript", color: "3178c6" },
+  { name: "JavaScript", slug: "javascript", color: "f7df1e" },
+  { name: "Java", slug: "openjdk", color: "ed8b00" },
+  { name: "Python", slug: "python", color: "3776ab" },
+  { name: "React", slug: "react", color: "61dafb" },
+  // { name: "Flutter", slug: "flutter", color: "02569b" },
+  { name: "Android", slug: "android", color: "3ddc84" },
+  { name: "HTML5", slug: "html5", color: "e34f26" },
+  { name: "CSS3", slug: "css", color: "1572b6" },
+  // { name: "Node.js", slug: "nodedotjs", color: "5fa04e" },
+  // { name: "Express", slug: "express", color: "ffffff" },
+  // { name: "Next.js", slug: "nextdotjs", color: "ffffff" },
+  // { name: "Prisma", slug: "prisma", color: "2d3748" },
+  // { name: "AWS", fallbackIcon: "fab fa-aws" },
+  { name: "PostgreSQL", slug: "postgresql", color: "4169e1" },
+  { name: "Firebase", slug: "firebase", color: "dd2c00" },
+  // { name: "NGINX", slug: "nginx", color: "009639" },
+  { name: "Vercel", slug: "vercel", color: "ffffff" },
+  // { name: "Jest", slug: "jest", color: "c21325" },
+  // { name: "Cypress", slug: "cypress", color: "69d3a7" },
+  { name: "Docker", slug: "docker", color: "2496ed" },
+  { name: "Git", slug: "git", color: "f05032" },
+  // { name: "Jira", slug: "jira", color: "0052cc" },
+  { name: "GitHub", slug: "github", color: "ffffff" },
+  { name: "GitLab", slug: "gitlab", color: "fc6d26" },
+  { name: "VS Code", slug: "vscode", color: "007acc" },
+  { name: "Android Studio", slug: "androidstudio", color: "3ddc84" },
+  // { name: "SonarQube", fallbackIcon: "fas fa-shield-alt" },
+  // { name: "Figma", slug: "figma", color: "f24e1e" },
+  { name: "Spring Boot", slug: "springboot", color: "6db33f" },
+  { name: "Tailwind CSS", slug: "tailwindcss", color: "06b6d4" },
+  { name: "Bootstrap", slug: "bootstrap", color: "7952b3" },
+  { name: "Material UI", slug: "mui", color: "007fff" },
+  {name: "TensorFlow", slug: "tensorflow", color: "ff6f00"},
+  {name: "Keras", slug: "keras", color: "d00000"},
+  {name: "PyTorch", slug: "pytorch", color: "ee4c2c"},
+  {name: "OpenCV", slug: "opencv", color: "5c3ee8"},
+  {name: "Pandas", slug: "pandas", color: "150458"},
+  {name: "NumPy", slug: "numpy", color: "013243"},
+  {name: "Matplotlib", slug: "matplotlib", color: "11557c"},
+  {name: "Seaborn", slug: "seaborn", color: "1a5276"},
+  {name: "Scikit-learn", slug: "scikitlearn", color: "f7931e"},
+  {name: "Django", slug: "django", color: "092e20"},
+  {name: "HTML", slug: "html5", color: "e34f26"},
+  {name: "CSS", slug: "css3", color: "1572b6"},
+  
 ];
 
-// Shuffle for natural-looking placement
-const shuffled = techData.sort(() => Math.random() - 0.5);
+const iconCloud = document.getElementById("icon-cloud");
+const iconCloudStatus = document.getElementById("icon-cloud-status");
 
-const wcContainer = document.getElementById("wordcloud");
-if (wcContainer) {
-  shuffled.forEach((t, i) => {
-    const span = document.createElement("span");
-    span.className = "wc-word reveal";
-    span.textContent = t.name;
-    span.style.cssText = [
-      `font-size: ${t.size}rem`,
-      `color: ${t.color}`,
-      `--rot: ${t.rot}deg`,
-      `--dur: ${3 + (i % 4)}s`,
-      `--delay: ${(i * 0.25) % 3.5}s`,
-      `transition-delay: ${i * 0.045}s`,
-    ].join(";");
+if (iconCloud && iconCloudStatus) {
+  const iconNodes = technologyIcons.map((technology) => {
+    const item = document.createElement("span");
+    item.className = "icon-cloud-item";
+    item.setAttribute("role", "img");
+    item.setAttribute("aria-label", technology.name);
+    item.title = technology.name;
 
-    // Jitter vertical position slightly for organic blob shape
-    const yNudge = (Math.random() - 0.5) * 30;
-    span.style.marginTop = yNudge + "px";
+    const useFallbackIcon = () => {
+      item.classList.add("icon-cloud-item-fallback");
+      const fallbackIcon = document.createElement("i");
+      fallbackIcon.className = technology.fallbackIcon || "fas fa-code";
+      fallbackIcon.setAttribute("aria-hidden", "true");
+      item.replaceChildren(fallbackIcon);
+    };
 
-    wcContainer.appendChild(span);
+    if (technology.slug) {
+      const image = document.createElement("img");
+      image.src = `https://cdn.simpleicons.org/${technology.slug}/${technology.color}`;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", useFallbackIcon, { once: true });
+      item.appendChild(image);
+    } else {
+      useFallbackIcon();
+    }
+
+    iconCloud.appendChild(item);
+    return item;
+  });
+  iconCloudStatus.remove();
+
+  let rotationX = -0.18;
+  let rotationY = 0;
+  let dragPointer = null;
+  let previousPointer = null;
+  let velocityX = 0;
+  let velocityY = 0;
+  let lastFrame = 0;
+  let frameId = 0;
+
+  const positionIcons = () => {
+    const bounds = iconCloud.getBoundingClientRect();
+    const radius = Math.min(bounds.width * 0.43, bounds.height * 0.43);
+    const count = iconNodes.length;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    iconNodes.forEach((item, index) => {
+      const y = 1 - (index / (count - 1)) * 2;
+      const ringRadius = Math.sqrt(1 - y * y);
+      const angle = goldenAngle * index;
+      const originalX = Math.cos(angle) * ringRadius;
+      const originalZ = Math.sin(angle) * ringRadius;
+      const rotatedX = originalX * Math.cos(rotationY) + originalZ * Math.sin(rotationY);
+      const rotatedZ = originalZ * Math.cos(rotationY) - originalX * Math.sin(rotationY);
+      const rotatedY = y * Math.cos(rotationX) - rotatedZ * Math.sin(rotationX);
+      const depth = y * Math.sin(rotationX) + rotatedZ * Math.cos(rotationX);
+      const scale = 0.72 + (depth + 1) * 0.2;
+
+      item.style.transform =
+        `translate3d(${rotatedX * radius}px, ${rotatedY * radius}px, 0) scale(${scale})`;
+      item.style.zIndex = String(Math.round((depth + 1) * 100));
+      item.style.opacity = String(0.55 + (depth + 1) * 0.225);
+    });
+  };
+
+  const animateCloud = (time) => {
+    if (time - lastFrame > 32) {
+      if (dragPointer === null) {
+        rotationY += velocityY || 0.0025;
+        rotationX += velocityX;
+        velocityX *= 0.96;
+        velocityY *= 0.96;
+      }
+      positionIcons();
+      lastFrame = time;
+    }
+    frameId = window.requestAnimationFrame(animateCloud);
+  };
+
+  iconCloud.addEventListener("pointerdown", (event) => {
+    dragPointer = event.pointerId;
+    previousPointer = { x: event.clientX, y: event.clientY };
+    iconCloud.setPointerCapture(event.pointerId);
+    iconCloud.classList.add("is-dragging");
   });
 
-  // Re-observe new .reveal elements (word cloud items)
-  setTimeout(() => {
-    wcContainer.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-  }, 50);
+  iconCloud.addEventListener("pointermove", (event) => {
+    if (dragPointer !== event.pointerId || !previousPointer) return;
+    const deltaX = event.clientX - previousPointer.x;
+    const deltaY = event.clientY - previousPointer.y;
+    velocityY = deltaX * 0.006;
+    velocityX = deltaY * 0.006;
+    rotationY += velocityY;
+    rotationX += velocityX;
+    previousPointer = { x: event.clientX, y: event.clientY };
+    positionIcons();
+  });
+
+  const finishDrag = (event) => {
+    if (dragPointer !== event.pointerId) return;
+    dragPointer = null;
+    previousPointer = null;
+    iconCloud.classList.remove("is-dragging");
+  };
+
+  iconCloud.addEventListener("pointerup", finishDrag);
+  iconCloud.addEventListener("pointercancel", finishDrag);
+  window.addEventListener("resize", positionIcons);
+  positionIcons();
+  frameId = window.requestAnimationFrame(animateCloud);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.cancelAnimationFrame(frameId);
+    positionIcons();
+  }
 }
 
-//  PROJECTS — HORIZONTAL DRAG SCROLL (RTL)
+//  PROJECTS — HORIZONTAL CARD NAVIGATION
 const track = document.getElementById("projects-track");
+const arrowLeft = document.getElementById("arrow-left");
+const arrowRight = document.getElementById("arrow-right");
+
+let projectOffset = 0;
+
+const getProjectStep = () => {
+  const firstCard = track?.querySelector(".project-card");
+  if (!firstCard) return 320;
+  const gap = parseFloat(getComputedStyle(track).gap || "0");
+  return firstCard.getBoundingClientRect().width + gap;
+};
+
+const updateProjectTrack = () => {
+  if (!track) return;
+  const wrapper = track.parentElement;
+  const maxOffset = Math.max(0, track.scrollWidth - wrapper.clientWidth + 24);
+  projectOffset = Math.min(0, Math.max(-maxOffset, projectOffset));
+  track.style.transition = "transform 0.35s ease";
+  track.style.transform = `translateX(${projectOffset}px)`;
+};
+
+const moveProjectTrack = (direction) => {
+  if (!track) return;
+  const step = getProjectStep();
+  projectOffset += direction * step;
+  updateProjectTrack();
+};
 
 if (track) {
-  let isDown = false, startX = 0, scrollStart = 0;
+  track.style.width = "max-content";
+  track.style.minWidth = "max-content";
+  track.style.transform = "translateX(0px)";
+
+  let isDown = false, startX = 0, dragStartOffset = 0;
 
   track.addEventListener("mousedown", (e) => {
     isDown = true;
-    startX = e.pageX - track.offsetLeft;
-    scrollStart = track.scrollLeft;
+    startX = e.pageX;
+    dragStartOffset = projectOffset;
+    track.style.cursor = "grabbing";
   });
-  document.addEventListener("mouseup", () => (isDown = false));
-  track.addEventListener("mouseleave", () => (isDown = false));
+
+  document.addEventListener("mouseup", () => {
+    isDown = false;
+    track.style.cursor = "grab";
+  });
+
+  track.addEventListener("mouseleave", () => {
+    isDown = false;
+    track.style.cursor = "grab";
+  });
+
   track.addEventListener("mousemove", (e) => {
     if (!isDown) return;
     e.preventDefault();
-    const x    = e.pageX - track.offsetLeft;
-    const walk = (x - startX) * 1.4;
-    track.scrollLeft = scrollStart - walk;
+    const dx = e.pageX - startX;
+    projectOffset = dragStartOffset + dx;
+    updateProjectTrack();
   });
 
-  // Touch
-  let touchStartX = 0, touchScrollStart = 0;
+  let touchStartX = 0, touchStartOffset = 0;
   track.addEventListener("touchstart", (e) => {
     touchStartX = e.touches[0].pageX;
-    touchScrollStart = track.scrollLeft;
-  });
+    touchStartOffset = projectOffset;
+  }, { passive: true });
+
   track.addEventListener("touchmove", (e) => {
-    const dx = touchStartX - e.touches[0].pageX;
-    track.scrollLeft = touchScrollStart + dx;
-  });
+    const dx = e.touches[0].pageX - touchStartX;
+    projectOffset = touchStartOffset + dx * 1.2;
+    updateProjectTrack();
+  }, { passive: true });
 }
 
-// Arrow buttons
-const arrowLeft  = document.getElementById("arrow-left");
-const arrowRight = document.getElementById("arrow-right");
-const CARD_WIDTH = 316; // card 300 + gap 16
-
-arrowLeft?.addEventListener("click", () => {
-  track.scrollBy({ left: -CARD_WIDTH, behavior: "smooth" });
-});
-arrowRight?.addEventListener("click", () => {
-  track.scrollBy({ left: CARD_WIDTH, behavior: "smooth" });
-});
+if (arrowLeft) arrowLeft.onclick = () => moveProjectTrack(1);
+if (arrowRight) arrowRight.onclick = () => moveProjectTrack(-1);
 
 //  CONTACT FORM  →  FIREBASE FIRESTORE
 const contactForm = document.getElementById("contact-form");
@@ -238,35 +391,21 @@ contactForm?.addEventListener("submit", async (e) => {
     return;
   }
 
-  // Button loading state
   setLoading(true);
 
-  const payload = {
-    name,
-    email,
-    message: msg,
-    timestamp: serverTimestamp(),
-    readAt: null,
-  };
-
   try {
-    if (db) {
-      // ── Save to Firestore ──────────────────────
-      await addDoc(collection(db, "messages"), payload);
-      showStatus("success", "✅ Message saved! I'll get back to you soon.");
-      contactForm.reset();
-    } else {
-      // ── Fallback: open mailto ──────────────────
-      throw new Error("No Firestore connection");
-    }
+    await sendContactEmail({ name, email, message: msg });
+    showStatus("success", "✅ Your message has been sent successfully.");
+    contactForm.reset();
   } catch (err) {
-    console.error("Firestore write failed:", err);
-    // Graceful fallback — open mail client
-    const mailtoLink = `mailto:mishradivyanshu0005@gmail.com`
+    console.error("FormSubmit failed:", err);
+
+    const mailtoLink = `mailto:${formSubmitEmail}`
       + `?subject=${encodeURIComponent("Portfolio Contact from " + name)}`
       + `&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`)}`;
-    window.open(mailtoLink, "_blank");
-    showStatus("success", "📧 Opening your mail client as fallback — message sent!");
+
+    window.location.href = mailtoLink;
+    showStatus("success", "📧 Your mail app opened. Please send the message there if needed.");
     contactForm.reset();
   } finally {
     setLoading(false);
@@ -330,3 +469,290 @@ console.log(
   "%cBuilt with ♥ using HTML, CSS & Firebase",
   "font-size:12px;color:#888"
 );
+
+// ---------------------------------------------------------------------------------------------------------
+(function() {
+            const TAIL_LENGTH = 5;           // Number of trail particles (higher = longer tail)
+            const PARTICLE_BASE_SIZE = 12;     // Maximum particle size at head (px)
+            const PARTICLE_MIN_SIZE = 4;       // Minimum particle size at tail tip (px)
+            const TRAIL_SMOOTHING = 0.38;      // How smoothly tail follows (0-1, lower = stretchier)
+            const COLOR_MODE = 'dynamic';      // 'dynamic' = rainbow, 'static' = purple theme
+            const HUE_SPEED = 0.6;             // Speed of rainbow color shift
+            
+            const canvas = document.getElementById('tailCursorCanvas');
+            let ctx = canvas.getContext('2d');
+            
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let tailPositions = [];
+            let smoothHeadX = mouseX;
+            let smoothHeadY = mouseY;
+            let isMouseInside = true;
+            let hueShift = 0;
+            let animationId = null;
+            
+            function initTail(x, y) {
+                tailPositions = [];
+                for (let i = 0; i < TAIL_LENGTH; i++) {
+                    tailPositions.push({ x: x, y: y });
+                }
+                smoothHeadX = x;
+                smoothHeadY = y;
+            }
+            
+            // Resize canvas to fill window
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                if (tailPositions.length === TAIL_LENGTH) {
+                    for (let i = 0; i < TAIL_LENGTH; i++) {
+                        tailPositions[i].x = mouseX;
+                        tailPositions[i].y = mouseY;
+                    }
+                } else {
+                    initTail(mouseX, mouseY);
+                }
+                drawTrail();
+            }
+            
+            // HSL to RGB conversion (hue: 0-1, saturation: 0-1, lightness: 0-1)
+            function hslToRgb(h, s, l) {
+                let r, g, b;
+                if (s === 0) {
+                    r = g = b = l;
+                } else {
+                    const hue2rgb = (p, q, t) => {
+                        if (t < 0) t += 1;
+                        if (t > 1) t -= 1;
+                        if (t < 1/6) return p + (q - p) * 6 * t;
+                        if (t < 1/2) return q;
+                        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                        return p;
+                    };
+                    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                    const p = 2 * l - q;
+                    r = hue2rgb(p, q, h + 1/3);
+                    g = hue2rgb(p, q, h);
+                    b = hue2rgb(p, q, h - 1/3);
+                }
+                return { r: Math.floor(r * 255), g: Math.floor(g * 255), b: Math.floor(b * 255) };
+            }
+            
+            // Get color for a specific tail particle
+            function getTrailColor(index, totalSegments) {
+                const progress = index / totalSegments; // 0 = head, 1 = tail tip
+                const baseAlpha = 0.85 * (1 - progress * 0.7);
+                
+                let r, g, b, alpha;
+                
+                if (COLOR_MODE === 'dynamic') {
+                    const hue = (hueShift + index * 4) % 360;
+                    const rgb = hslToRgb(hue / 360, 0.85, 0.65 + (1 - progress) * 0.25);
+                    r = rgb.r;
+                    g = rgb.g;
+                    b = rgb.b;
+                    alpha = baseAlpha * (0.6 + (1 - progress) * 0.5);
+                } else {
+                    // Static purple/blue theme
+                    const intensity = 1 - progress * 0.4;
+                    r = 160 + 40 * (1 - progress);
+                    g = 120 + 30 * (1 - progress);
+                    b = 240 - 20 * progress;
+                    alpha = baseAlpha * 0.9;
+                }
+                
+                return { r, g, b, a: Math.min(alpha, 0.95) };
+            }
+            
+            // Update tail positions with smooth following behavior
+            function updateTail() {
+                if (!isMouseInside) return;
+                
+                // Smooth cursor movement (reduces jitter)
+                const headLerp = 0.42;
+                smoothHeadX = smoothHeadX + (mouseX - smoothHeadX) * headLerp;
+                smoothHeadY = smoothHeadY + (mouseY - smoothHeadY) * headLerp;
+                
+                let currentHead = { x: smoothHeadX, y: smoothHeadY };
+                
+                if (tailPositions.length === 0) {
+                    initTail(currentHead.x, currentHead.y);
+                    return;
+                }
+                
+                // Create new tail array with smooth following
+                let newTail = [{ x: currentHead.x, y: currentHead.y }];
+                for (let i = 0; i < TAIL_LENGTH - 1; i++) {
+                    const prevPoint = newTail[i];
+                    const oldPoint = tailPositions[i];
+                    if (oldPoint) {
+                        let nextX = oldPoint.x + (prevPoint.x - oldPoint.x) * TRAIL_SMOOTHING;
+                        let nextY = oldPoint.y + (prevPoint.y - oldPoint.y) * TRAIL_SMOOTHING;
+                        newTail.push({ x: nextX, y: nextY });
+                    } else {
+                        newTail.push({ x: prevPoint.x, y: prevPoint.y });
+                    }
+                }
+                
+                while (newTail.length < TAIL_LENGTH) {
+                    newTail.push({ ...newTail[newTail.length - 1] });
+                }
+                tailPositions = newTail.slice(0, TAIL_LENGTH);
+            }
+            
+            // Draw the trail on canvas
+            function drawTrail() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                if (tailPositions.length < 2) return;
+                
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                
+                // Draw connecting lines between particles (creates ribbon effect)
+                for (let i = 0; i < tailPositions.length - 1; i++) {
+                    const p1 = tailPositions[i];
+                    const p2 = tailPositions[i + 1];
+                    if (!p1 || !p2) continue;
+                    
+                    const t = i / tailPositions.length;
+                    const opacity = 0.45 * (1 - t * 0.8);
+                    let color;
+                    
+                    if (COLOR_MODE === 'dynamic') {
+                        const hue = (hueShift + i * 3) % 360;
+                        const rgb = hslToRgb(hue / 360, 0.8, 0.65);
+                        color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity})`;
+                    } else {
+                        color = `rgba(180, 140, 250, ${opacity * 0.9})`;
+                    }
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                }
+                
+                // Draw each particle (from head to tail)
+                for (let i = 0; i < tailPositions.length; i++) {
+                    const point = tailPositions[i];
+                    const progress = i / tailPositions.length;
+                    const size = PARTICLE_BASE_SIZE * (1 - progress * 0.85) + PARTICLE_MIN_SIZE;
+                    const radius = Math.max(size * 0.6, PARTICLE_MIN_SIZE);
+                    
+                    const { r, g, b, a } = getTrailColor(i, tailPositions.length);
+                    
+                    // Radial gradient for depth
+                    const grad = ctx.createRadialGradient(
+                        point.x - radius * 0.2, point.y - radius * 0.2, radius * 0.2,
+                        point.x, point.y, radius
+                    );
+                    grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${a + 0.2})`);
+                    grad.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, ${a})`);
+                    grad.addColorStop(1, `rgba(${r * 0.6}, ${g * 0.5}, ${b * 0.8}, ${a * 0.4})`);
+                    
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    
+                    // Inner sparkle
+                    ctx.beginPath();
+                    ctx.arc(point.x - 1, point.y - 1, radius * 0.3, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 245, 210, ${a * 0.7})`;
+                    ctx.fill();
+                }
+                
+                // Bright core at cursor head
+                if (tailPositions.length > 0) {
+                    const head = tailPositions[0];
+                    ctx.beginPath();
+                    ctx.arc(head.x, head.y, PARTICLE_BASE_SIZE * 0.35, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 245, 200, 0.85)`;
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(head.x, head.y, PARTICLE_BASE_SIZE * 0.18, 0, Math.PI * 2);
+                    ctx.fillStyle = `white`;
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            }
+            
+            // ==================== EVENT HANDLERS ====================
+            function onMouseMove(e) {
+                isMouseInside = true;
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                mouseX = Math.min(Math.max(clientX, 0), window.innerWidth);
+                mouseY = Math.min(Math.max(clientY, 0), window.innerHeight);
+            }
+            
+            function onMouseLeave() {
+                isMouseInside = false;
+            }
+            
+            function onMouseEnter(e) {
+                isMouseInside = true;
+                if (e.clientX && e.clientY) {
+                    mouseX = Math.min(Math.max(e.clientX, 0), window.innerWidth);
+                    mouseY = Math.min(Math.max(e.clientY, 0), window.innerHeight);
+                    for (let i = 0; i < TAIL_LENGTH; i++) {
+                        tailPositions[i] = { x: mouseX, y: mouseY };
+                    }
+                    smoothHeadX = mouseX;
+                    smoothHeadY = mouseY;
+                }
+            }
+            
+            // ==================== ANIMATION LOOP ====================
+            function animate() {
+                if (COLOR_MODE === 'dynamic') {
+                    hueShift = (hueShift + HUE_SPEED) % 360;
+                }
+                updateTail();
+                drawTrail();
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            // ==================== INITIALIZATION ====================
+            function init() {
+                // Add class to body to hide default cursor
+                document.body.classList.add('tail-cursor-active');
+                
+                resizeCanvas();
+                mouseX = window.innerWidth / 2;
+                mouseY = window.innerHeight / 2;
+                initTail(mouseX, mouseY);
+                
+                // Bind events
+                window.addEventListener('mousemove', onMouseMove);
+                window.addEventListener('mouseleave', onMouseLeave);
+                window.addEventListener('mouseenter', onMouseEnter);
+                window.addEventListener('touchmove', onMouseMove, { passive: false });
+                window.addEventListener('touchstart', onMouseMove);
+                window.addEventListener('resize', () => {
+                    setTimeout(resizeCanvas, 60);
+                });
+                
+                // Start animation
+                animate();
+            }
+            
+            // Start the cursor effect when page loads
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
